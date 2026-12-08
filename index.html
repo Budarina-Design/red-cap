@@ -22,12 +22,17 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-
 img{display:block;width:100%;height:auto;border-radius:18px}
 html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
+.cta .primary{background:var(--btn);color:var(--btnink)}
+.cta .secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.cta a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
 </head>
 <body>
 
 <style>
-.hero{position:relative;padding:28px 0 8px}
+.hero{position:relative;padding-top:28px;padding-bottom:8px}
 .hero .pic{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .hero .pic img{border-radius:0}
 .hero h1{font-size:clamp(34px,6vw,52px);margin:28px 0 14px}
@@ -41,14 +46,19 @@ html{scroll-padding-top:72px}
   <div class="pic"><img src="img/cover.jpg" alt="Red Riding Hood with a sly smile in her bakery, the wolf baker and grandma behind the counter"></div>
   <h1>Red Cap: how this cartoon was made</h1>
   <p class="lead">A wordless flat 2D cartoon about Little Red Riding Hood who starts a pie business and hires the wolf. Below are all the prompts I used, in order: first the characters, then the locations, then every scene, the music and the edit.</p>
-  <p class="mute">Images: Seedream 5.5. Video: Suno Visuals. Music: Suno.</p>
+  <p class="mute">Created by Marina Budarina. Images: Seedream 5.5. Video: Suno Visuals. Music: Suno.</p>
+  <div class="cta" style="margin:16px 0 4px">
+    <a class="primary" href="https://suno.com/invite/@marinabudarina" target="_blank" rel="noopener">Try Suno</a>
+    <a class="secondary" href="https://prompts.budarina.design" target="_blank" rel="noopener">Open Prompts Hub</a>
+    <a class="secondary" href="https://www.instagram.com/marina_uiux/" target="_blank" rel="noopener">About Creator</a>
+  </div>
   <nav class="nav" aria-label="Sections">
     <a href="#how">How it works</a><a href="#characters">Step 1. Characters</a><a href="#locations">Step 2. Locations</a><a href="#scenes">Step 3. Scenes</a><a href="#music">Step 4. Music</a><a href="#edit">Step 5. Edit</a>
   </nav>
 </header>
 
 <style>
-.band{padding:clamp(28px,4vw,56px) 0}
+.band{padding-block:clamp(28px,4vw,56px)}
 .band h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:18px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:18px 0 0}
 .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
@@ -59,7 +69,7 @@ html{scroll-padding-top:72px}
 </style>
 <section class="wrap band" id="how">
   <h2>How it works</h2>
-  <p>First you make the character sheets and locations. Then every scene is generated in Suno Visuals from these images plus a prompt. Two ways of generating:</p>
+  <p>First you make the character sheets and locations. Then every scene is generated in Suno Visuals from these images plus a prompt. Three ways of generating:</p>
   <div class="steps">
     <div class="step"><b>Start + end frame</b>You upload the first and the last frame, and the prompt describes the move between them. Best when the action ends in a pose you already have, like the final smile.</div>
     <div class="step"><b>Start frame</b>You upload only the first frame and describe the action step by step. Used for most scenes.</div>
@@ -458,22 +468,17 @@ ol.cut li{margin:8px 0}
   <p>Put the clips in order in CapCut, mute them, add the music and cut on the beat. Export, upscale, done.</p>
 </section>
 
-<style>
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
-.cta .primary{background:var(--btn);color:var(--btnink)}
-.cta .secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.cta a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-</style>
+
 <section class="wrap band" id="more">
   <h2>Want more prompts like these?</h2>
   <div class="cta">
-    <a class="primary" href="https://prompts.budarina.design" target="_blank" rel="noopener">Open Prompts Hub</a>
+    <a class="primary" href="https://suno.com/invite/@marinabudarina" target="_blank" rel="noopener">Try Suno</a>
+    <a class="secondary" href="https://prompts.budarina.design" target="_blank" rel="noopener">Open Prompts Hub</a>
     <a class="secondary" href="https://www.instagram.com/marina_uiux/" target="_blank" rel="noopener">About Creator</a>
   </div>
 </section>
 
-<footer class="wrap">Made with Seedream 5.5, Suno Visuals and Suno.</footer>
+<footer class="wrap">Created by Marina Budarina with Seedream 5.5, Suno Visuals and Suno.</footer>
 
 <script>
 {
