@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red Cap: Tutorial</title>
+<meta name="claude:search" content="A step-by-step tutorial page for a wordless flat 2D cartoon about Little Red Riding Hood starting a pie business, made with Seedream 5.5 images and Suno Visuals video. Readers copy each character sheet and location prompt, see which images to attach, and follow the scenes. Dark forest-night page with warm oven-gold buttons and red reference tags, like a prompt guide or recipe card collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: a clean designer's prompt hub, calm and precise
+   IDEA: the same shelf as the Budarina Prompts Hub, one card per asset
+   PICTURE: the bakery cover as the hero, every asset large above its prompt
+   COLOUR: soft grey ground, white cards, black buttons, red only for @image tags
+   TYPE: Inter, tight bold headings; LAYOUT: one centred column, max 860px */
+:root{color-scheme:light dark;--bg:light-dark(#f1f1f1,#0e0e0e);--card:light-dark(#ffffff,#191919);--card2:light-dark(#ececec,#232323);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#6b6b6b,#9a9a9a);--btn:light-dark(#111111,#f2f2f2);--btnink:light-dark(#ffffff,#111111);--red:light-dark(#e5352b,#ff6b5f);--redbg:light-dark(#fde8e6,#3a1714);--line:light-dark(#e2e2e2,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+img{display:block;width:100%;height:auto;border-radius:18px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;padding:28px 0 8px}
+.hero .pic{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.hero .pic img{border-radius:0}
+.hero h1{font-size:clamp(34px,6vw,52px);margin:28px 0 14px}
+.lead{font-size:18px;color:var(--ink);max-width:66ch;margin:0 0 12px}
+.mute{color:var(--mute)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.nav a:hover{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+</style>
+<header class="wrap hero">
+  <div class="pic"><img src="img/cover.jpg" alt="Red Riding Hood with a sly smile in her bakery, the wolf baker and grandma behind the counter"></div>
+  <h1>Red Cap: how this cartoon was made</h1>
+  <p class="lead">A wordless flat 2D cartoon about Little Red Riding Hood who starts a pie business and hires the wolf. Below are all the prompts I used, in order: first the characters, then the locations, then every scene, the music and the edit.</p>
+  <p class="mute">Images: Seedream 5.5. Video: Suno Visuals. Music: Suno.</p>
+  <nav class="nav" aria-label="Sections">
+    <a href="#how">How it works</a><a href="#characters">Step 1. Characters</a><a href="#locations">Step 2. Locations</a><a href="#scenes">Step 3. Scenes</a><a href="#music">Step 4. Music</a><a href="#edit">Step 5. Edit</a>
+  </nav>
+</header>
+
+<style>
+.band{padding:clamp(28px,4vw,56px) 0}
+.band h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:18px 0 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.step b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.flow span{background:var(--card2);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.flow i{color:var(--mute);font-style:normal}
+</style>
+<section class="wrap band" id="how">
+  <h2>How it works</h2>
+  <p>First you make the character sheets and locations. Then every scene is generated in Suno Visuals from these images plus a prompt. Two ways of generating:</p>
+  <div class="steps">
+    <div class="step"><b>Start + end frame</b>You upload the first and the last frame, and the prompt describes the move between them. Best when the action ends in a pose you already have, like the final smile.</div>
+    <div class="step"><b>Start frame</b>You upload only the first frame and describe the action step by step. Used for most scenes.</div>
+    <div class="step"><b>Reference frames</b>Frames only show the composition and style, the action is written in the prompt. Several shots can be rendered as one video this way.</div>
+  </div>
+  <p style="margin-top:18px">Pipeline:</p>
+  <div class="flow"><span>Characters &amp; locations</span><i>→</i><span>Scenes: draft in Turbo</span><i>→</i><span>Scenes: final quality, 720p</span><i>→</i><span>Music in Suno</span><i>→</i><span>Edit &amp; upscale</span></div>
+</section>
+
+<style>
+.asset{margin:0 0 44px}
+.asset h3{font-size:24px;margin:0 0 14px}
+.tip{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0 12px}
+.tip .bulb{flex:none;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--btnink);display:grid;place-items:center;font-weight:700;font-size:15px}
+.tip ul{margin:0;padding-left:18px}
+.tip li{margin:2px 0}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 14px}
+.prompt pre{margin:0;white-space:pre-wrap;font:15px/1.6 Inter,system-ui,sans-serif;max-height:7.2em;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.prompt.open pre{max-height:none;-webkit-mask-image:none;mask-image:none}
+.tag{color:var(--red);background:var(--redbg);border-radius:6px;padding:1px 6px;font-weight:600;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.more{background:none;border:0;color:var(--mute);font:500 15px Inter,sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
+.copy{border:0;border-radius:10px;background:var(--btn);color:var(--btnink);font:600 15px Inter,sans-serif;padding:0 20px;min-height:44px;cursor:pointer}
+.copy:focus-visible,.more:focus-visible,.nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<section class="wrap band" id="characters">
+  <h2>Step 1. Characters</h2>
+
+  <article class="asset">
+    <h3>Red Riding Hood</h3>
+    <img src="img/heroine.jpg" alt="Character sheet of the red riding hood girl: front, side and back views and three expressions">
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload your selfie as <span class="tag">@image1</span>.</li><li>Her hood stays down on purpose: Suno Visuals rejected the character with the hood on.</li></ul></div>
+    <div class="prompt"><pre>Turn the person in @image1 into a flat 2D hand drawn cartoon character and make a full character sheet. She must stay clearly recognisable, simplified into bold geometric cartoon shapes: a long oval face with defined cheekbones and a narrow soft chin, almond shaped grey-green eyes with slightly heavy upper lids and a calm, slightly sly gaze, straight soft light-brown brows, a straight narrow nose with a soft tip, full muted-pink lips in a closed, subtle half smile, light freckles across the nose and cheeks, fair warm skin, a long slim neck.
+
+STYLE: flat graphic 2D, outline free flat shapes, forms separated only by colour and value, hard edged shadows, no gradients, no rendering on skin or fabric, subtle paper grain. Strong simple silhouette, readable from far away.
+
+PROPORTIONS: small and compact, about 3.5 heads tall, a big head, short body, short legs, small hands and feet. Cute but self-assured and elegant, never babyish.
+
+CHARACTER: long wavy copper-auburn hair past the shoulders, gathered into one loose thick braid falling over her right shoulder, a few loose strands around her face. A short deep red shoulder cape with a scalloped edge, its hood always down and lying on her back and shoulders, never on her head. A small round gold clasp shaped like a coin at the neck. Under the cape a simple black dress with lacing at the front. Dark brown leather boots. A woven wicker basket on her forearm covered with a red and white checked cloth. Red cape, black dress and copper hair are the only colours on her; the red is the only saturated one.
+
+LAYOUT: one row of three full body views on the same baseline — front; side profile; back view with her head turned over her shoulder, glancing at the viewer with a sly half smile. Below them a row of three head close-ups with expressions: calm and confident, a sly businesslike smirk, wide eyed surprise. To the right, as a separate kit item, the small round gold coin clasp. Same face, proportions, outfit and colours in every view. Her head is uncovered in every view.
+
+BACKGROUND: plain dark blue paper background, even and flat. No text, no labels, no props other than the basket and the clasp.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset">
+    <h3>The Wolf</h3>
+    <img src="img/wolf.jpg" alt="Character sheet of the tall grey wolf with expressions, a baker's apron and cap">
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the Red Riding Hood sheet as <span class="tag">@image1</span>: it sets the style and his height.</li></ul></div>
+    <div class="prompt"><pre>Create a character sheet for a new character in the exact same art style as @image1: flat graphic 2D, outline free flat shapes, forms separated only by colour and value, hard edged shadows, no gradients, subtle paper grain, the same dark blue paper background, the same layout logic.
+
+CHARACTER: a big grey forest wolf who stands and walks on his hind legs. Tall, lanky and angular, long snout, big pointed ears, narrow yellow eyes, a wide toothy grin, shaggy grey fur in simple geometric tufts, a lighter grey belly and muzzle, a long bushy tail. Built from bold simple shapes so he reads instantly in silhouette. Menacing at first glance but a little goofy. He should look about two and a half times taller than the girl in @image1.
+
+LAYOUT: one row of three full body views on the same baseline — front, side profile, back. Below them a row of three head close-ups with expressions: a menacing hungry grin; blissful delight with his pupils turned into two shiny gold coins; a sheepish, obedient employee smile. To the right, as separate kit items: a plain white baker's apron and a white baker's cap. Same proportions and colours in every view.
+
+No text, no labels, no other props.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset">
+    <h3>Grandma</h3>
+    <img src="img/grandma.jpg" alt="Character sheet of the tiny grandmother with glasses and an abacus">
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the Red Riding Hood sheet as <span class="tag">@image1</span>.</li></ul></div>
+    <div class="prompt"><pre>Create a character sheet for a new character in the exact same art style as @image1: flat graphic 2D, outline free flat shapes, forms separated only by colour and value, hard edged shadows, no gradients, subtle paper grain, the same dark blue paper background, the same layout logic.
+
+CHARACTER: a tiny, round, lively grandmother, shorter than the girl in @image1. Silver hair in a tight bun, small round gold rimmed glasses on the tip of her nose, rosy cheeks, a knowing smile. A dark green dress, a cream knitted shawl over her shoulders, a cream apron, small black shoes. Sharp and businesslike behind the sweetness.
+
+LAYOUT: one row of three full body views on the same baseline — front, side profile, back. Below them a row of three head close-ups with expressions: warm and kind; a sharp, calculating accountant look over her glasses; laughing with delight. To the right, as a separate kit item: a wooden abacus with red and cream beads. Same proportions and colours in every view.
+
+No text, no labels, no other props.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+</section>
+
+<section class="wrap band" id="locations">
+  <h2>Step 2. Locations</h2>
+
+  <article class="asset">
+    <h3>The forest</h3>
+    <img src="img/forest.jpg" alt="Dark misty forest with tall trunks and a pale winding path">
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the Red Riding Hood sheet as <span class="tag">@image1</span> for the style.</li></ul></div>
+    <div class="prompt"><pre>A wide 16:9 background painting in the exact same art style as @image1: flat graphic 2D, outline free flat shapes, hard edged shadows, no gradients, hand painted look with visible brush texture and subtle paper grain.
+
+A huge, dark fairy tale forest. Very tall straight tree trunks in deep blue-green and near black, rising out of frame. A narrow pale winding dirt path enters from the bottom of the frame and winds away into the misty depth of the forest. Cold misty morning light from the upper left, a few long shafts of pale light falling between the trunks onto the path. Heavy negative space: dark trunks, empty misty depth. A few ferns and roots along the path. Muted palette of deep blue-green, dark teal and pale grey mist; no red anywhere, so a red figure would be the only saturated colour.
+
+No characters, no animals, no text.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset">
+    <h3>The kitchen</h3>
+    <img src="img/kitchen.jpg" alt="Warm cottage kitchen with a glowing brick oven and a tray of pies on a table">
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the Red Riding Hood sheet as <span class="tag">@image1</span> for the style.</li></ul></div>
+    <div class="prompt"><pre>A wide 16:9 background painting of the inside of a small cottage kitchen in a fairy-tale forest, in the exact same art style as @image1: flat graphic 2D, outline free flat shapes, forms separated by colour and value, hard edged shadows, no gradients, hand painted look with visible brush texture and subtle paper grain, heavy negative space.
+
+A small rough wooden table in the foreground, on it a metal baking tray with seven golden pies with crimped edges and slits on top, thin threads of steam rising. Behind the table, an open brick oven glowing warm orange with a small fire inside, a few copper pans hanging on the wall, simple wooden cupboards and shelves. A small window on the left shows the cold blue misty forest outside with dark tree trunks.
+
+Warm orange light from the oven is the main light, cool blue light comes from the window. Cosy, simple, a little poor. No red anywhere.
+
+No characters, no animals, no text.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset">
+    <h3>The cottage window</h3>
+    <img src="img/window.jpg" alt="Cottage window with green shutters, looking into the warm kitchen">
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the Red Riding Hood sheet as <span class="tag">@image1</span> and the kitchen as <span class="tag">@image2</span>.</li><li>This is the background for the first shot of the film.</li></ul></div>
+    <div class="prompt"><pre>A wide 16:9 background painting of a small fairy-tale forest cottage seen from outside, perfectly straight on: the camera stands right in front of its window. Exact same art style as @image1: flat graphic 2D, outline free flat shapes, forms separated by colour and value, hard edged shadows, no gradients, hand painted look with visible brush texture and subtle paper grain.
+
+A wooden window with a cross-shaped frame fills the middle of the frame, about half of the frame width. Two open dark green wooden shutters on both sides, a wooden flower box with green herbs under the window, a bit of whitewashed wall, dark half-timber beams and grey stones around.
+
+Through the window we clearly see into the warm kitchen of @image2: the brick oven glowing orange in the back and the wooden table with the tray of golden pies in front of it. The window is a frame within the frame: a warm orange kitchen inside, cool blue morning light on the outside wall.
+
+No red anywhere. No characters, no animals, no text.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset">
+    <h3>The bakery</h3>
+    <img src="img/bakery.jpg" alt="Symmetrical forest bakery cottage with a glowing shop window">
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the Red Riding Hood sheet as <span class="tag">@image1</span> and the forest as <span class="tag">@image2</span>.</li></ul></div>
+    <div class="prompt"><pre>A wide background painting in the exact same art style as @image1 and the same forest as @image2: flat graphic 2D, outline free flat shapes, hard edged shadows, no gradients, hand painted look with visible brush texture and subtle paper grain, the same dark trunks, mist and palette.
+
+The small cottage from the end of the path in @image2, now seen up close and turned into a cosy bakery, straight on in perfect one point symmetry. Steep dark roof, a round chimney in the centre with a thin line of smoke, a wide open shop window in the middle with a wooden counter, shelves of golden pies and loaves behind it, a warm glowing lamp hanging inside. A small round window on each side, identical flower boxes under them, a short stone path leading straight to the counter, tall dark trees framing the cottage symmetrically on both sides. Warm golden light from inside the shop against the cool blue-green forest. No red.
+
+No characters, no animals, no text, no signs.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+</section>
+
+<style>
+.soon{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px;color:var(--mute)}
+footer{padding-top:40px;padding-bottom:60px;color:var(--mute);font-size:14px}
+video{display:block;width:100%;height:auto;border-radius:18px;background:#000}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.meta span{background:var(--card2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500;white-space:nowrap}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:12px 0 0}
+.refs figure{margin:0}.refs img{border-radius:12px}
+.refs figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+</style>
+<section class="wrap band" id="scenes">
+  <h2>Step 3. Scenes</h2>
+
+  <article class="asset" id="scene-1">
+    <h3>Scene 1. The idea</h3>
+    <div class="meta"><span>Start frame</span><span>3 shots in one video</span><span>8 s</span></div>
+    <video src="vid/scene1.mp4" poster="img/s1-start.jpg" controls muted playsinline preload="metadata"></video>
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the Red Riding Hood sheet as <span class="tag">@image1</span>, the start frame (her at the oven, seen through the window) as <span class="tag">@image2</span> and the kitchen as <span class="tag">@image3</span>.</li><li>Set <span class="tag">@image2</span> as the start frame of the video.</li></ul>
+      </div>
+    <div class="refs">
+      <figure><img src="img/heroine.jpg" alt="Red Riding Hood character sheet"><figcaption>@image1 · Red Riding Hood</figcaption></figure>
+      <figure><img src="img/s1-start.jpg" alt="Start frame: the girl at the oven seen through the cottage window"><figcaption>@image2 · start frame</figcaption></figure>
+      <figure><img src="img/kitchen.jpg" alt="The kitchen location"><figcaption>@image3 · the kitchen</figcaption></figure>
+    </div>
+    <div class="prompt" style="margin-top:12px"><pre>THE IDEA. 8 seconds, Seedance 2.5, 3 shots, 2 hard cuts. Flat graphic 2D in the style of Genndy Tartakovsky, outline free flat shapes, one idea and one light source per shot, locked camera, long holds with snap changes. Diegetic audio only, no music.
+
+REFERENCES: @image1 the girl with a copper braid and a red scalloped shoulder cape, hood down, from the character sheet. @image2 the exact first frame of shot 1: straight on through the cottage window into the warm kitchen, the girl at the glowing oven in the right half of the window, the empty wooden table in the left half. @image3 the inside of her kitchen with the wooden table and the glowing oven.
+
+MODEL SHEET LOCK: @image1 exactly as the sheet in every frame and every angle. Flat fills, no outline, small compact proportions with a big head, long wavy copper-auburn hair in one loose thick braid, grey-green eyes with dark upper lash lines, light freckles, a short red shoulder cape with a scalloped edge, hood down on her shoulders, black dress with black lacing, dark brown boots. Face, hair and build never change.
+
+ANTI MORPH LOCK: @image1 holds the exact face, hair and proportion in all three shots regardless of light or angle. Expressions change by snapping to a new pose on the same model, never redesigned. No outlines are ever added.
+
+PACING: limited animation. Each shot is a long hold with continuous ambient motion and at most one snap change. Nothing eases. Cuts land hard at 2.5 and 4.5.
+
+LOOK: flat graphic 2D, no outlines, forms separated by colour and value. Hard edged shadows, no gradients, no rendering on skin or fabric. Hand painted backgrounds with visible brush texture and heavy negative space. One dominant light per shot. The red cape is the only saturated colour. Fine film grain, slight gate weave, saturated blacks.
+
+SHOT 1, 0.0 to 2.5, THE OVEN. Starts exactly as @image2, straight on through the window. Warm orange oven light inside, cool blue light on the outside wall. With a folded cream towel in both hands she pulls a hot baking tray of golden pies out of the oven; steam rises. At 1.2 she turns left and carries the tray, held through the towel, to the table in the left half of the window and sets it down. The herbs in the flower box stir. Camera locked. Hard cut.
+
+SHOT 2, 2.5 to 4.5, THE POUCH. Close up at table height, warm oven light from the right, the wooden table filling the bottom of the frame. @image1's hand holds a small soft brown cloth pouch high above the table, upside down: she grips it by its bottom, the bottom points up to the ceiling, the open mouth points straight down at the table. She shakes it hard twice. Nothing falls out onto the table. At 3.7 one tiny grey moth flutters out of the open mouth and drifts away. Her hand does not go after it. Camera locked. Hard cut.
+
+SHOT 3, 4.5 to 8.0, THE IDEA. Medium shot inside @image3, warm oven light on her face. @image1 sits at the table on the left third, the empty pouch hanging limp in her hand, a slightly gloomy look. On the right third the tray of steaming golden pies. Steam rises and curls. She slowly moves her eyes from the pouch to the pies. At 6.4 she snaps into a sly businesslike half smile, exactly like the smirk on her sheet. One slow blink at 7.4. Camera locked.
+
+SOUND: a crackling oven, a baking tray scraping out of the oven, a baking tray set down on wood, two soft shakes of an empty cloth pouch, a tiny moth flutter, quiet kitchen room tone. No music, no dialogue.
+
+NEGATIVE: no music, no narration, no subtitles, no text, no watermarks, no logos. No drum hits, no booms, no ominous or scary sounds. No outlines, no gradients on characters, no 3D or CG look. No handheld, no shake, no zoom, no lens flare, no camera moves. No easing, no motion blur, no slow motion. In shot 1 she never comes to the window and never goes outside, and the tray comes only out of the oven. In shot 2 the pouch is never upright, never lying on the table, never a big sack, and no coins come out. No bare hands on the hot tray. No extra characters. No hood on her head in any shot. No redesigning or recolouring @image1. No morphing, no drift. No split screens, no letterbox.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset" id="scene-2">
+    <h3>Scene 2. The pie road</h3>
+    <div class="meta"><span>Reference frames</span><span>4 shots in one video</span><span>9.5 s</span></div>
+    <video src="vid/scene2.mp4" poster="img/s2-road.jpg" controls muted playsinline preload="metadata"></video>
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the four frames below as <span class="tag">@image1</span> to <span class="tag">@image4</span>, one per shot, and the Red Riding Hood sheet as <span class="tag">@image5</span>.</li><li>Suno takes up to 5 images, so the wolf and the forest come in through the frames, not their sheets.</li></ul></div>
+    <div class="refs">
+      <figure><img src="img/s2-road.jpg" alt="Shot 1 frame: the girl walking along the forest path towards the cottage"><figcaption>@image1 · the road</figcaption></figure>
+      <figure><img src="img/s2-basket.jpg" alt="Shot 2 frame: top view into the basket of pies"><figcaption>@image2 · the basket</figcaption></figure>
+      <figure><img src="img/s2-wolf.jpg" alt="Shot 3 frame: the wolf's nose behind a tree, the girl's head in the foreground"><figcaption>@image3 · the wolf</figcaption></figure>
+      <figure><img src="img/s2-offer.jpg" alt="Shot 4 frame: the girl holding out a pie with a price tag"><figcaption>@image4 · the offer</figcaption></figure>
+      <figure><img src="img/heroine.jpg" alt="Red Riding Hood character sheet"><figcaption>@image5 · Red Riding Hood</figcaption></figure>
+    </div>
+    <div class="prompt" style="margin-top:12px"><pre>THE PIE ROAD, PART ONE. 9.5 seconds, Seedance 2.5, 4 shots, 3 hard cuts. Flat graphic 2D in the style of Genndy Tartakovsky, outline free flat shapes, one idea and one light source per shot, locked camera, long holds with snap changes. Diegetic audio only, no music.
+
+REFERENCES: @image1 the exact frame of shot 1. @image2 the exact frame of shot 2. @image3 the exact frame of shot 3. @image4 the exact frame of shot 4. @image5 the girl's character sheet.
+
+MODEL SHEET LOCK: every shot keeps the exact composition, colours, characters and style of its reference frame. The girl exactly as @image5 and as in @image1 and @image4. The wolf exactly as in @image3. Flat fills, no outlines. Faces, hair and builds never change.
+
+ANTI MORPH LOCK: characters hold the exact face and proportion in all shots. Expressions change by snapping to a new pose on the same model. No outlines are ever added.
+
+PACING: limited animation, long holds, at most one snap change per shot. Cuts land hard at 2.0, 4.5 and 7.0.
+
+LOOK: flat graphic 2D, no outlines, hard edged shadows, no gradients, hand painted backgrounds with brush texture. One dominant light per shot. The red cape is the only saturated colour. Fine film grain.
+
+SHOT 1, 0.0 to 2.0, THE ROAD. Exactly @image1. The girl with a copper braid and a red scalloped shoulder cape, hood down, seen from behind, walks away from camera along the path towards the lit cottage with small steady steps, cape swaying. She stays large in frame. Leaves drift through the sun shafts. Camera locked. Hard cut.
+
+SHOT 2, 2.0 to 4.5, THE BASKET. Exactly @image2, straight top down into the basket of golden pies, steam rising. At 3.2 the girl's hand in a black sleeve enters from the lower right, takes the centre pie and lifts it out of frame by 4.2. Camera locked. Hard cut.
+
+SHOT 3, 4.5 to 7.0, THE WOLF. Exactly @image3, low angle. The wolf leans out from behind the trunk and grins down at the girl's braided head in the lower right foreground. At 5.6 he licks his lips once. The girl stays still. Camera locked. Hard cut.
+
+SHOT 4, 7.0 to 9.5, THE OFFER. Exactly @image4. The girl holds the pie with the price tag out towards the wolf's shadow on the left and waits with a sly smile. The tag swings gently. One slow blink at 8.6. Camera locked.
+
+SOUND: soft footsteps on the path, birds, a cloth rustle, a basket creak, a quiet lip smack, forest ambience. No music, no dialogue.
+
+NEGATIVE: no music, no narration, no subtitles, no new text, no watermarks, no logos. No outlines, no gradients, no 3D look. No camera moves, no zoom, no shake. No easing, no motion blur. No hood on her head in any shot. In shot 1 she never turns around, never walks towards camera, never becomes a tiny dot. In shot 2 no face in frame. In shot 3 the wolf never lunges, never opens his jaws wide. In shot 4 she never lowers the pie, the price tag never changes. No extra characters. No redesigning anyone. No morphing. No split screens, no letterbox.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset" id="scene-3">
+    <h3>Scene 3. Payment</h3>
+    <div class="meta"><span>Reference frame</span><span>1 shot</span><span>5 s</span></div>
+    <video src="vid/scene3.mp4" poster="img/s3-pay.jpg" controls muted playsinline preload="metadata"></video>
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the payment frame as <span class="tag">@image1</span> and the basket of pies as <span class="tag">@image2</span>.</li><li>Here the frame is only a reference, not a start frame: the whole action is written in the prompt step by step.</li></ul></div>
+    <div class="refs">
+      <figure><img src="img/s3-pay.jpg" alt="Reference: the girl in profile holding out an open palm, the wolf's claws on the left"><figcaption>@image1 · composition</figcaption></figure>
+      <figure><img src="img/s2-basket.jpg" alt="Reference: the basket of pies, used only for the look of the pie"><figcaption>@image2 · the pie</figcaption></figure>
+    </div>
+    <div class="prompt" style="margin-top:12px"><pre>PAYMENT. 5 seconds, Seedance 2.5, 1 shot. Flat graphic 2D in the style of Genndy Tartakovsky, outline free flat shapes, locked camera. Diegetic audio only, no music.
+
+REFERENCES: @image1 the composition, characters, background, colours and style of the shot: a plain dark blue-green background, the girl's face in profile on the right looking left, her arm in a black sleeve and red cape reaching in from the right with an open palm facing up, the wolf's grey paw with black claws reaching in from the left. @image2 reference for the pie only: the pie looks exactly like the centre pie in @image2, a round golden pie with a crimped edge, six slits on top, in a light grey tin. Use @image2 only for the look of the pie, not for the background or composition.
+
+MODEL SHEET LOCK and ANTI MORPH LOCK: the girl and the wolf's paw exactly as in @image1, the pie exactly as the centre pie in @image2. Her face stays the same calm profile the whole shot. Flat fills, no outlines.
+
+PACING: calm, clear, businesslike movements, one action after another, no rush.
+
+SHOT 1, 0.0 to 5.0. Same framing as @image1 for the whole shot. Each step one by one:
+STEP 1, 0.0 to 0.8: the girl holds her right palm open and still in the centre of the frame. The wolf's paw comes in from the left holding one gold coin between two claws and stops right above her palm, exactly as in @image1.
+STEP 2, 0.8 to 1.4: the wolf opens his claws and the coin drops down into the middle of her palm.
+STEP 3, 1.4 to 2.0: her fingers close around the coin and she pulls her hand back out of frame to the right with the coin.
+STEP 4, 2.0 to 2.8: her other hand comes up into frame from the lower right holding one pie on her flat palm and holds it out in the centre.
+STEP 5, 2.8 to 3.6: the wolf's paw takes the pie from her palm and pulls it away out of frame to the left.
+STEP 6, 3.6 to 5.0: her empty hand lowers out of frame. Only her calm face in profile remains on the right, with a tiny satisfied smile.
+Camera locked.
+
+SOUND: a coin landing in a palm, a soft pie handover, quiet room tone. No music.
+
+NEGATIVE: no music, no text, no numbers, no outlines, no 3D look, no camera moves, no zoom. No basket, no checked cloth, no other pies in this shot. No step is skipped, the order never changes: first the coin, then the pie. The coin never bounces away, never disappears, never stays in the paw. The wolf never grabs her hand. The pie appears only from her hand. No extra hands or paws. No hood on her head. No morphing.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset" id="scene-4">
+    <h3>Scene 4. The growth</h3>
+    <div class="meta"><span>Start frame</span><span>1 shot</span><span>5 s</span></div>
+    <video src="vid/scene4.mp4" poster="img/s4-start.jpg" controls muted playsinline preload="metadata"></video>
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the start frame as <span class="tag">@image1</span>, the Red Riding Hood sheet as <span class="tag">@image2</span> and the wolf sheet as <span class="tag">@image3</span>.</li><li>Set <span class="tag">@image1</span> as the start frame of the video.</li></ul></div>
+    <div class="refs">
+      <figure><img src="img/s4-start.jpg" alt="Start frame: the girl takes a coin from a hare, the wolf behind her, a basket on a stump"><figcaption>@image1 · start frame</figcaption></figure>
+      <figure><img src="img/heroine.jpg" alt="Red Riding Hood character sheet"><figcaption>@image2 · Red Riding Hood</figcaption></figure>
+      <figure><img src="img/wolf.jpg" alt="Wolf character sheet"><figcaption>@image3 · the wolf</figcaption></figure>
+    </div>
+    <div class="prompt" style="margin-top:12px"><pre>THE GROWTH. 5 seconds, Seedance 2.5, 1 shot. Flat graphic 2D in the style of Genndy Tartakovsky, outline free flat shapes, locked camera. Diegetic audio only, no music.
+
+REFERENCES: @image1 the exact first frame: dark forest with sun shafts, a basket of golden pies on a tree stump on the left, the girl with a copper braid and a red scalloped shoulder cape, hood down, in the centre reaching out with her right hand to take a glowing gold coin from a small dark hare on the right, the wolf standing behind her with a friendly smile. @image2 the girl's character sheet. @image3 the wolf's character sheet.
+
+MODEL SHEET LOCK and ANTI MORPH LOCK: everyone exactly as in @image1, the girl exactly as @image2, the wolf exactly as @image3. Flat fills, no outlines, faces, hair and builds never change. Her hood stays down for the whole shot. Expressions change only by small snaps on the same model.
+
+SHOT 1, 0.0 to 5.0. Starts exactly as @image1. Each step happens one by one, nothing is skipped:
+STEP 1, 0.0 to 1.0: the girl takes the gold coin from the hare's paws with her right hand and pulls it to her chest. The coin stays in her right hand until the end of the shot.
+STEP 2, 1.0 to 2.0: with her left hand she lifts one golden pie out of the basket on the stump.
+STEP 3, 2.0 to 3.0: she puts the pie into the hare's raised paws. The hare holds the pie.
+STEP 4, 3.0 to 5.0: the hare turns and hops away out of frame right, carrying the pie. The wolf behind her gives one approving nod with a friendly smile. The girl keeps a small pleased smile, her braid sways slightly.
+Camera locked.
+
+SOUND: a soft coin clink, a basket creak, soft hops on grass, forest ambience. No music, no dialogue.
+
+NEGATIVE: no music, no text, no numbers, no outlines, no 3D look, no camera moves, no zoom. No hood on her head. No step is skipped. The hare never leaves without the pie. The coin never disappears from her hand. The pie comes only from the basket. The wolf never takes anything, never shows fangs, is never scary. No extra characters. No redesigning anyone. No morphing.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset" id="scene-5">
+    <h3>Scene 5. The cart</h3>
+    <div class="meta"><span>Start frame</span><span>1 shot</span><span>5 s</span></div>
+    <video src="vid/scene5.mp4" poster="img/s5-start.jpg" controls muted playsinline preload="metadata"></video>
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the start frame as <span class="tag">@image1</span> and the wolf sheet as <span class="tag">@image2</span>.</li><li>Set <span class="tag">@image1</span> as the start frame. The coins are already in the animals' paws on the first frame, so the model keeps them there.</li></ul></div>
+    <div class="refs">
+      <figure><img src="img/s5-start.jpg" alt="Start frame: the wolf in a chef hat at a pie cart, a hare, a fox and a boar holding coins"><figcaption>@image1 · start frame</figcaption></figure>
+      <figure><img src="img/wolf.jpg" alt="Wolf character sheet"><figcaption>@image2 · the wolf</figcaption></figure>
+    </div>
+    <div class="prompt" style="margin-top:12px"><pre>THE CART. 5 seconds, Seedance 2.5, 1 shot. Flat graphic 2D in the style of Genndy Tartakovsky, outline free flat shapes, locked camera. Diegetic audio only, no music.
+
+REFERENCES: @image1 the exact first frame: dark forest with sun shafts, the wolf in a white chef hat and apron stands behind a small wooden pie cart on the left, golden pies in the cart. In front of him a small hare holding up one glowing gold coin. To the right a fox and a boar wait in line, each holding one glowing gold coin. The lit cottage in the depth at the end of the path. @image2 the wolf's character sheet.
+
+MODEL SHEET LOCK and ANTI MORPH LOCK: everyone exactly as in @image1, the wolf exactly as @image2, flat fills, no outlines, faces never change.
+
+THE FOX AND THE BOAR: for the whole 5 seconds the fox holds one glowing gold coin in its raised front paw, and the boar holds one glowing gold coin in its raised front hoof. They never put the coins away, never drop them, never hand them over. The coins stay visible in their paws in every frame. They only shuffle in place and wait.
+
+SHOT 1, 0.0 to 5.0. Starts exactly as @image1. Each step happens one by one, nothing is skipped:
+STEP 1, 0.0 to 1.0: the hare raises its gold coin up to the wolf. The wolf takes the coin from the hare with his right paw.
+STEP 2, 1.0 to 1.8: the wolf lays the coin down flat on the wooden edge of the cart and lets go of it. The coin stays lying on the cart edge, clearly visible, until the end of the shot.
+STEP 3, 1.8 to 2.4: with the same paw the wolf picks up one pie from the cart.
+STEP 4, 2.4 to 3.2: the wolf places the pie into the hare's raised paws. The hare holds the pie.
+STEP 5, 3.2 to 5.0: the hare hops away down the path towards the cottage, carrying the pie. The fox and the boar shuffle one step forward, still holding up their coins. The wolf gives a proud friendly grin.
+Camera locked.
+
+SOUND: a coin clink on wood, soft hops, forest ambience. No music.
+
+NEGATIVE: no music, no text, no outlines, no 3D look, no camera moves, no zoom. No step is skipped. The wolf never keeps the coin in his paw, never pockets it, the coin never disappears from the cart edge. The wolf never holds a pie before step 3. The hare never leaves without the pie. The fox and the boar never lose, hide or give away their coins, their coins never vanish or flicker. The wolf is never scary. No morphing.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset" id="scene-6">
+    <h3>Scene 6. The queue</h3>
+    <div class="meta"><span>Start frame</span><span>1 shot</span><span>5 s</span></div>
+    <video src="vid/scene6.mp4" poster="img/s6-start.jpg" controls muted playsinline preload="metadata"></video>
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the start frame as <span class="tag">@image1</span> and the Red Riding Hood sheet as <span class="tag">@image2</span>.</li><li>Her face is small in this wide shot, so the prompt freezes it completely: a moving small face is where the eyes usually break.</li></ul></div>
+    <div class="refs">
+      <figure><img src="img/s6-start.jpg" alt="Start frame: silhouetted animals with glowing coins walk to the cottage, the girl stands with her basket"><figcaption>@image1 · start frame</figcaption></figure>
+      <figure><img src="img/heroine.jpg" alt="Red Riding Hood character sheet"><figcaption>@image2 · Red Riding Hood</figcaption></figure>
+    </div>
+    <div class="prompt" style="margin-top:12px"><pre>THE QUEUE. 5 seconds, Seedance 2.5, 1 shot. Flat graphic 2D, outline free flat shapes, locked camera. Diegetic audio only, no music.
+
+REFERENCES: @image1 the exact first frame: dark forest with sun shafts, silhouetted animals holding glowing gold coins walk along the path towards the lit cottage, the girl with a copper braid and a red scalloped shoulder cape, hood down, stands on the path in the foreground with her basket. @image2 the girl's character sheet.
+
+MODEL SHEET LOCK: the girl exactly as @image2 and @image1. Her head and face are frozen exactly as in @image1 for the whole shot: no head turns, no blinks, no expression change. Only her braid and cape move slightly in the breeze.
+
+SHOT 1, 0.0 to 5.0. Starts exactly as @image1. The silhouetted animals walk away from camera along the path towards the cottage, backs to camera, coins glowing steadily in their paws. The girl stays in place. Sun shafts and dust drift. Camera locked.
+
+SOUND: many soft footsteps on the path, forest ambience. No music.
+
+NEGATIVE: no music, no text, no outlines, no 3D look, no camera moves, no zoom. No hood on her head. The girl never moves her head or face, never walks. Animals never walk towards camera. Coins never flicker. No redesigning. No morphing.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+
+  <article class="asset" id="scene-7">
+    <h3>Scene 7. The bakery</h3>
+    <div class="meta"><span>Start + end frame</span><span>1 shot</span><span>5 s</span></div>
+    <video src="vid/scene7.mp4" poster="img/s7-start.jpg" controls muted playsinline preload="metadata"></video>
+    <div class="tip"><span class="bulb">!</span><ul><li>Upload the serious frame as <span class="tag">@image1</span> (start frame) and the smiling frame as <span class="tag">@image2</span> (end frame).</li><li>If you start from a frame where the smile is already there, nothing happens in the video. Put the finished pose at the end and make a start frame for it.</li></ul></div>
+    <div class="refs">
+      <figure><img src="img/s7-start.jpg" alt="Start frame: the girl with a serious face in the bakery between the wolf and grandma"><figcaption>@image1 · start frame</figcaption></figure>
+      <figure><img src="img/s7-end.jpg" alt="End frame: the same, the girl with a sly smile and a glint on her gold clasp"><figcaption>@image2 · end frame</figcaption></figure>
+    </div>
+    <div class="prompt" style="margin-top:12px"><pre>THE BAKERY. 5 seconds, Seedance 2.5, 1 shot. Flat graphic 2D in the style of Genndy Tartakovsky, outline free flat shapes, locked camera. Diegetic audio only, no music.
+
+REFERENCES: @image1 the exact first frame: symmetrical warm bakery, the wolf in a chef hat and apron on the left, the girl with a copper braid and a red scalloped shoulder cape, hood down, in the centre with a serious calm face, a round gold clasp at her chest, the grumpy grandma with an abacus on the right. @image2 the exact last frame: the same, the girl now with a sly smile.
+
+MODEL SHEET LOCK and ANTI MORPH LOCK: everyone exactly as in @image1 and @image2. Flat fills, no outlines. Faces, hair and builds never change, only the girl's expression.
+
+PACING: calm, almost still shot. The girl's expression changes slowly and naturally, like a thought turning into a quiet smile. Then a long hold.
+
+SHOT 1, 0.0 to 5.0. Starts exactly as @image1. Each step one by one:
+STEP 1, 0.0 to 1.5: everyone stands still. The girl looks straight ahead with a serious calm face.
+STEP 2, 1.5 to 2.5: her eyes narrow slightly and one corner of her mouth slowly lifts, turning into the sly smile of @image2. At 2.5, exactly when the smile is complete, a small crisp four-pointed star of light flashes on the gold clasp at her chest: it appears quickly, shines brightly for a moment and fades out within half a second.
+STEP 3, 2.5 to 5.0: she holds the sly smile. At 3.2 the grandma moves one bead on her abacus with her finger. The wolf keeps his calm friendly smile. The lamp sways gently.
+Nobody moves their body. Camera locked.
+
+SOUND: warm room tone, a short bright sparkle chime on the glint, a soft abacus bead click. No music.
+
+NEGATIVE: no music, no text, no outlines, no 3D look, no camera moves, no zoom. No sudden expression jump, no wide grin, no laugh, no head turn. The glint happens only once, only on the clasp, never covers her face, no lens flare across the frame, no glowing aura. Nobody leaves frame. The wolf and the grandma never change expression. No hood on her head. No morphing.</pre>
+      <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  </article>
+</section>
+
+<style>
+.set{width:100%;border-collapse:collapse;margin:14px 0 0;background:var(--card);border-radius:16px;overflow:hidden}
+.set td{padding:11px 16px;border-top:1px solid var(--line);vertical-align:top}
+.set tr:first-child td{border-top:0}
+.set td:first-child{color:var(--mute);width:42%}
+ol.cut{margin:14px 0 0;padding-left:22px}
+ol.cut li{margin:8px 0}
+</style>
+<section class="wrap band" id="music">
+  <h2>Step 4. Music</h2>
+  <p>One instrumental track in Suno, about 35 seconds: a calm music-box intro, a sharp hit and build when the wolf appears, then a swing groove to the end. Use Custom mode.</p>
+  <table class="set">
+    <tr><td>Mode</td><td>Custom, Instrumental</td></tr>
+    <tr><td>Model</td><td>v6</td></tr>
+    <tr><td>Weirdness</td><td>30%</td></tr>
+    <tr><td>Style influence</td><td>70%</td></tr>
+    <tr><td>Exclude styles</td><td>vocals, singing, voice, choir, humming</td></tr>
+  </table>
+  <h3 style="font-size:20px;margin:22px 0 10px">Styles</h3>
+  <div class="prompt"><pre>instrumental, no vocals, whimsical fairy tale swing, playful cinematic cartoon score, 128 bpm, very calm warm music box intro without drums, sudden orchestral hit and rising timpani build, explosive energetic swing groove, walking upright bass, muted trumpet and brass stabs, brushed snare, glockenspiel sparkle, confident and fun, warm triumphant ending</pre>
+    <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  <h3 style="font-size:20px;margin:22px 0 10px">Lyrics field (structure only)</h3>
+  <div class="prompt"><pre>[Intro: very calm, soft and warm music box and celesta, gentle cosy fairy tale, no drums, 0 to 13 seconds]
+[Build: at 13 seconds a sudden sharp orchestral hit, then fast rising timpani roll and rising tremolo strings, tension speeding up, 13 to 16 seconds]
+[Drop: at 16 seconds an explosive energetic swing groove, pizzicato, walking upright bass, brushed snare, muted trumpet and brass stabs, getting bigger and bigger, glockenspiel sparkle]
+[Outro: at 33 seconds a warm triumphant brass and strings chord, happy ending, button ending at 35 seconds]
+[End]</pre>
+    <div class="row"><button class="more" type="button">See all ▾</button><button class="copy" type="button">Copy prompt</button></div></div>
+  <div class="tip"><span class="bulb">!</span><ul><li>Generate a few takes and pick the one where the hit lands closest to 13 s.</li><li>Suno doesn't hit exact seconds; the final timing is fixed in the edit.</li></ul></div>
+</section>
+
+<section class="wrap band" id="edit">
+  <h2>Step 5. Edit in CapCut</h2>
+  <p>Put the clips in order in CapCut, mute them, add the music and cut on the beat. Export, upscale, done.</p>
+</section>
+
+<style>
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
+.cta .primary{background:var(--btn);color:var(--btnink)}
+.cta .secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.cta a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<section class="wrap band" id="more">
+  <h2>Want more prompts like these?</h2>
+  <div class="cta">
+    <a class="primary" href="https://prompts.budarina.design" target="_blank" rel="noopener">Open Prompts Hub</a>
+    <a class="secondary" href="https://www.instagram.com/marina_uiux/" target="_blank" rel="noopener">About Creator</a>
+  </div>
+</section>
+
+<footer class="wrap">Made with Seedream 5.5, Suno Visuals and Suno.</footer>
+
+<script>
+{
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+  for (const a of document.querySelectorAll('.nav a')) {
+    a.addEventListener('click', ev => {
+      ev.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  }
+  for (const pre of document.querySelectorAll('.prompt pre')) {
+    const raw = pre.textContent;
+    pre.dataset.raw = raw;
+    const esc = raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    pre.innerHTML = esc.replace(/@image\d+/g, m => '<span class="tag">' + m + '</span>');
+  }
+  for (const card of document.querySelectorAll('.prompt')) {
+    const more = card.querySelector('.more');
+    const copy = card.querySelector('.copy');
+    const pre = card.querySelector('pre');
+    more.addEventListener('click', () => {
+      const open = card.classList.toggle('open');
+      more.textContent = open ? 'Show less ▴' : 'See all ▾';
+    });
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.dataset.raw);
+        copy.textContent = 'Copied';
+      } catch (e) {
+        card.classList.add('open'); more.textContent = 'Show less ▴';
+        const r = document.createRange(); r.selectNodeContents(pre);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        copy.textContent = 'Selected, press Ctrl+C';
+      }
+      setTimeout(() => { copy.textContent = 'Copy prompt'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>
